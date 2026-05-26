@@ -5,10 +5,15 @@ class PlayFairCipher:
     def create_playfair_matrix(self, key):
         key = key.replace("J", "I")
         key = key.upper()
-        key_set = set(key)
+        seen = set()
+        key_unique = []
+        for ch in key:
+            if ch not in seen:
+                seen.add(ch)
+                key_unique.append(ch)
         alphabet = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
-        remaining_letters = [letter for letter in alphabet if letter not in key_set]
-        matrix = list(key)
+        remaining_letters = [letter for letter in alphabet if letter not in seen]
+        matrix = key_unique
         for letter in remaining_letters:
             matrix.append(letter)
             if len(matrix) == 25:
@@ -53,7 +58,6 @@ class PlayFairCipher:
                 decrypted_text += matrix[(row1 - 1) % 5][col1] + matrix[(row2 - 1) % 5][col2]
             else:
                 decrypted_text += matrix[row1][col2] + matrix[row2][col1]
-
         banro = ""
         for i in range(0, len(decrypted_text)-2, 2):
             if decrypted_text[i] == decrypted_text[i+2]:

@@ -12,12 +12,19 @@ class TranspositionCipher:
         return encrypted_text
 
     def decrypt(self, text, key):
-        decrypted_text = [''] * key
-        row, col = 0, 0
-        for symbol in text:
-            decrypted_text[col] += symbol
-            col += 1
-            if col == key or (col == key - 1 and row >= len(text) % key):
-                col = 0
-                row += 1
-        return ''.join(decrypted_text)
+        num_cols = key
+        num_rows = len(text) // key
+        num_extra = len(text) % key
+        decrypted_text = [''] * num_cols
+        col = 0
+        idx = 0
+        for col in range(num_cols):
+            col_len = num_rows + (1 if col < num_extra else 0)
+            decrypted_text[col] = text[idx:idx + col_len]
+            idx += col_len
+        result = ''
+        for row in range(num_rows + (1 if num_extra else 0)):
+            for col in range(num_cols):
+                if row < len(decrypted_text[col]):
+                    result += decrypted_text[col][row]
+        return result
